@@ -1,0 +1,17 @@
+# Seguridad: nunca subir historiales, claves ni secretos
+.zsh_history
+.bash_history
+.ssh/
+.gnupg/
+*.key
+*.pem
+*secret*
+*token*
+
+# Estado efímero / backups / temporales
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+backups/
