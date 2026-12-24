@@ -39,7 +39,7 @@ Pulsa **`Espacio`** en modo Normal para abrir el menú interactivo de **`which-k
 - **General:** `Ctrl+S` guardar · `<leader>qq` salir · `Esc` limpiar búsqueda · `gcc` comentar línea
 - **Archivos y búsqueda:** `<leader>e` Neo-tree · `<leader>ff` Telescope archivos · `<leader>fg` Telescope grep (`rg`) · `<leader>fr` recientes · `<leader>fb` buffers
 - **Ventanas y pestañas:** `Shift+H/L` cambiar buffer · `<leader>bd` cerrar buffer · `<leader>sv`/`<leader>sh` split · `Ctrl+h/j/k/l` foco
-- **LSP (instalar servidores con `:Mason`):** `gd` definición · `gr` referencias · `K` hover · `<leader>rn` renombrar · `<leader>ca` acciones · `<leader>cf` formatear · `<leader>cd` diagnósticos
+- **LSP (Python `pylsp`+`ruff` y Markdown `marksman` preinstalados; Bash automático al instalar `bash-language-server`):** `gd` definición · `gr` usos/referencias (Telescope) · `<leader>fs` símbolos del archivo · `<leader>fS` símbolos del proyecto · `K` hover · `<leader>rn` renombrar · `<leader>ca` acciones · `<leader>cf` formatear · `<leader>cd` diagnósticos
 - **Git:** `]h`/`[h` navegar cambios · `<leader>gp` preview · `<leader>gr` reset · `<leader>gb` blame
 
 ## Mantenimiento
