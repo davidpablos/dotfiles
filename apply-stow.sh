@@ -9,7 +9,7 @@ set -euo pipefail
 # ==============================================================================
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_PKGS=(zsh starship kitty btop cosmic)
+DEFAULT_PKGS=(zsh starship kitty btop cosmic nvim)
 if (( $# > 0 )); then
   PKGS=("$@")
 else
@@ -58,6 +58,9 @@ for pkg in "${PKGS[@]}"; do
       ;;
     btop)
       backup_and_remove "${HOME}/.config/btop/btop.conf"
+      ;;
+    nvim)
+      backup_and_remove "${HOME}/.config/nvim"
       ;;
     cosmic)
       for d in "${REPO_DIR}/cosmic/.config/cosmic/"*; do
