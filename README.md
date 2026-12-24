@@ -14,6 +14,7 @@ Configuraciones de usuario (`$HOME`) del host gestionadas con **GNU `stow`** en 
 | `kitty` | `~/.config/kitty/kitty.conf` |
 | `btop` | `~/.config/btop/btop.conf` |
 | `nvim` | `~/.config/nvim/` (`lazy.nvim`, Catppuccin Mocha, Telescope, Neo-tree, Which-key, Blink.cmp, Mason/LSP) |
+| `vscode` | `~/.config/Code - OSS/User/settings.json` (Catppuccin Mocha, `zsh`, limpio y sin telemetría) |
 | `cosmic` | Atajos (`Shortcuts/v1/custom`), compositor (`CosmicComp`), paneles/dock, tema oscuro, reloj y workspaces en `~/.config/cosmic/` |
 
 ## Uso (instalación o adopción segura)
@@ -34,7 +35,7 @@ O manualmente paquete a paquete:
 
 ```bash
 cd ~/dotfiles
-stow -v zsh starship kitty btop cosmic nvim
+stow -v zsh starship kitty btop cosmic nvim vscode
 ```
 
 Para deshacer un paquete (quitar symlinks):
