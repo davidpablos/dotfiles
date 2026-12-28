@@ -9,7 +9,7 @@ set -euo pipefail
 # ==============================================================================
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_PKGS=(zsh starship kitty btop cosmic nvim vscode)
+DEFAULT_PKGS=(zsh starship kitty tmux btop cosmic nvim vscode)
 if (( $# > 0 )); then
   PKGS=("$@")
 else
@@ -56,6 +56,9 @@ for pkg in "${PKGS[@]}"; do
     kitty)
       backup_and_remove "${HOME}/.config/kitty"
       ;;
+    tmux)
+      backup_and_remove "${HOME}/.tmux.conf"
+      ;;
     btop)
       backup_and_remove "${HOME}/.config/btop/btop.conf"
       ;;
@@ -84,6 +87,7 @@ for p in \
   "${HOME}/.zshrc" \
   "${HOME}/.config/starship.toml" \
   "${HOME}/.config/kitty" \
+  "${HOME}/.tmux.conf" \
   "${HOME}/.config/btop/btop.conf" \
   "${HOME}/.config/cosmic/com.system76.CosmicSettings.Shortcuts"; do
   [[ -e "$p" || -L "$p" ]] && ls -ld "$p"
