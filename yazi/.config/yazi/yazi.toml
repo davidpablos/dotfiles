@@ -1,0 +1,54 @@
+# ==============================================================================
+# Yazi (v26.x) — Configuración de openers ("Abrir con..." con Shift+O)
+# ==============================================================================
+
+[mgr]
+show_hidden = false
+sort_by = "natural"
+sort_dir_first = true
+linemode = "size"
+
+[opener]
+edit = [
+  { run = 'nvim %s', desc = "Neovim", block = true, for = "linux" },
+  { run = 'code %s', desc = "VS Code", orphan = true, for = "linux" },
+  { run = 'nano %s', desc = "Nano", block = true, for = "linux" },
+]
+markdown = [
+  { run = 'nvim %s', desc = "Neovim", block = true, for = "linux" },
+  { run = 'code %s', desc = "VS Code", orphan = true, for = "linux" },
+  { run = 'glow -p %s1', desc = "Glow (terminal)", block = true, for = "linux" },
+  { run = 'xdg-open %s1', desc = "Abrir por defecto", orphan = true, for = "linux" },
+]
+folder = [
+  { run = 'code %s1', desc = "VS Code (proyecto)", orphan = true, for = "linux" },
+  { run = 'nvim %s1', desc = "Neovim", block = true, for = "linux" },
+  { run = 'xdg-open %s1', desc = "COSMIC Files", orphan = true, for = "linux" },
+]
+pdf = [
+  { run = 'papers %s1', desc = "Papers (PDF)", orphan = true, for = "linux" },
+  { run = 'firefox %s1', desc = "Firefox", orphan = true, for = "linux" },
+  { run = 'xdg-open %s1', desc = "Abrir por defecto", orphan = true, for = "linux" },
+]
+image = [
+  { run = 'loupe %s1', desc = "Loupe", orphan = true, for = "linux" },
+  { run = 'xdg-open %s1', desc = "Abrir por defecto", orphan = true, for = "linux" },
+]
+play = [
+  { run = 'vlc %s', desc = "VLC", orphan = true, for = "linux" },
+  { run = 'xdg-open %s1', desc = "Abrir por defecto", orphan = true, for = "linux" },
+]
+open = [
+  { run = 'xdg-open %s1', desc = "Abrir por defecto", orphan = true, for = "linux" },
+]
+
+[open]
+prepend_rules = [
+  { url = "*/", use = [ "folder" ] },
+  { url = "*.md", use = [ "markdown" ] },
+  { mime = "application/pdf", use = [ "pdf", "open" ] },
+  { mime = "image/*", use = [ "image", "open" ] },
+  { mime = "{audio,video}/*", use = [ "play", "open" ] },
+  { mime = "text/*", use = [ "edit", "open" ] },
+  { mime = "application/{json,ndjson,x-ndjson,javascript,xml,yaml}", use = [ "edit", "open" ] },
+]

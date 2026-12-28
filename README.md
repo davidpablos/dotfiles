@@ -13,6 +13,7 @@ Configuraciones de usuario (`$HOME`) del host gestionadas con **GNU `stow`** en 
 | `starship` | `~/.config/starship.toml` |
 | `kitty` | `~/.config/kitty/kitty.conf` |
 | `tmux` | `~/.tmux.conf` (Catppuccin Mocha, `Ctrl+a`, modo copia Vim + `wl-copy`) |
+| `yazi` | `~/.config/yazi/yazi.toml` (menú *Abrir con…* con `nvim`, `code`, `glow`, `vlc`, `loupe`, `papers`) |
 | `btop` | `~/.config/btop/btop.conf` |
 | `nvim` | `~/.config/nvim/` (`lazy.nvim`, Catppuccin Mocha, Telescope, Neo-tree, Which-key, Blink.cmp, Mason/LSP) |
 | `vscode` | `~/.config/Code - OSS/User/settings.json` (Catppuccin Mocha, `zsh`, limpio y sin telemetría) |
@@ -36,7 +37,7 @@ O manualmente paquete a paquete:
 
 ```bash
 cd ~/dotfiles
-stow -v zsh starship kitty tmux btop cosmic nvim vscode
+stow -v zsh starship kitty tmux yazi btop cosmic nvim vscode
 ```
 
 Para deshacer un paquete (quitar symlinks):
