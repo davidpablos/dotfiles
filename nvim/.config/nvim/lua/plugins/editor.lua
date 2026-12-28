@@ -81,4 +81,19 @@ return {
     event = "InsertEnter",
     opts = {},
   },
+
+  -- Renderizado visual de Markdown en vivo (títulos, tablas, bloques, checkboxes)
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    keys = {
+      { "<leader>mt", "<cmd>RenderMarkdown toggle<cr>", desc = "Alternar renderizado Markdown" },
+    },
+    opts = {
+      completions = { blink = { enabled = true } },
+      heading = { sign = false },
+      code = { sign = false, width = "block", right_pad = 2 },
+    },
+  },
 }
