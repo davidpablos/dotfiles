@@ -44,11 +44,12 @@ open = [
 
 [open]
 prepend_rules = [
-  { url = "*/", use = [ "folder" ] },
+  { mime = "folder/*", use = [ "folder" ] },
   { url = "*.md", use = [ "markdown" ] },
   { mime = "application/pdf", use = [ "pdf", "open" ] },
   { mime = "image/*", use = [ "image", "open" ] },
   { mime = "{audio,video}/*", use = [ "play", "open" ] },
   { mime = "text/*", use = [ "edit", "open" ] },
   { mime = "application/{json,ndjson,x-ndjson,javascript,xml,yaml}", use = [ "edit", "open" ] },
+  { mime = "inode/empty", use = [ "edit", "open" ] },
 ]
