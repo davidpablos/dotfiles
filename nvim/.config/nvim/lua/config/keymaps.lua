@@ -19,10 +19,46 @@ map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Reducir altura" })
 map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Reducir ancho" })
 map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Aumentar ancho" })
 
--- Buffers (pestañas superiores)
+-- Buffers (pestañas superiores) — cerrar buffer sin cerrar el split ni neo-tree
+local function smart_bdelete()
+  local buf = vim.api.nvim_get_current_buf()
+  if not vim.bo[buf].buflisted then
+    return
+  end
+  if vim.bo[buf].modified then
+    local choice = vim.fn.confirm(("¿Guardar cambios en %s?"):format(vim.fn.bufname(buf)), "&Sí\n&No\n&Cancelar")
+    if choice == 1 then
+      vim.cmd.write()
+    elseif choice ~= 2 then
+      return
+    end
+  end
+
+  local alt = vim.fn.bufnr("#")
+  if alt <= 0 or alt == buf or not vim.api.nvim_buf_is_valid(alt) or not vim.bo[alt].buflisted then
+    alt = nil
+    for _, info in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+      if info.bufnr ~= buf then
+        alt = info.bufnr
+        break
+      end
+    end
+  end
+  if not alt then
+    alt = vim.api.nvim_create_buf(true, false)
+  end
+
+  for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+    vim.api.nvim_win_set_buf(win, alt)
+  end
+  if vim.api.nvim_buf_is_valid(buf) then
+    vim.api.nvim_buf_delete(buf, { force = true })
+  end
+end
+
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Buffer anterior" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Buffer siguiente" })
-map("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Cerrar buffer actual" })
+map("n", "<leader>bd", smart_bdelete, { desc = "Cerrar pestaña (mantener ventana)" })
 
 -- Mover líneas seleccionadas arriba/abajo en modo Visual (como Alt+Flechas en VS Code)
 map("v", "J", ":m '>+1<cr>gv=gv", { desc = "Mover selección abajo" })
