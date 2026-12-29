@@ -31,4 +31,11 @@
         ],
         key: "space",
     ): ToggleWindowFloating,
+    (
+        modifiers: [
+            Super,
+            Shift,
+        ],
+        key: "p",
+    ): System(PowerOff),
 }
