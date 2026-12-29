@@ -108,6 +108,7 @@ export VISUAL='nvim'
 pentest() {
   local vm="arch-pentest"
   local uri="qemu:///system"
+  local hotkeys="toggle-fullscreen=shift+f11,release-cursor=ctrl+alt"
   local state
   state="$(virsh -c "$uri" domstate "$vm" 2>/dev/null || true)"
   if [[ "$state" != "running" ]]; then
@@ -115,9 +116,9 @@ pentest() {
     virsh -c "$uri" start "$vm" >/dev/null
   fi
   if [[ "${1:-}" == "-w" ]]; then
-    nohup virt-viewer -c "$uri" -w "$vm" >/dev/null 2>&1 &!
+    nohup virt-viewer -c "$uri" -w --hotkeys="$hotkeys" "$vm" >/dev/null 2>&1 &!
   else
-    nohup virt-viewer -c "$uri" -w -f "$vm" >/dev/null 2>&1 &!
+    nohup virt-viewer -c "$uri" -w -f --hotkeys="$hotkeys" "$vm" >/dev/null 2>&1 &!
   fi
 }
 
