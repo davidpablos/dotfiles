@@ -104,4 +104,33 @@ export VISUAL='nvim'
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+# Lanzador rápido de la VM de pentesting (arch-pentest con virt-viewer)
+pentest() {
+  local vm="arch-pentest"
+  local uri="qemu:///system"
+  local state
+  state="$(virsh -c "$uri" domstate "$vm" 2>/dev/null || true)"
+  if [[ "$state" != "running" ]]; then
+    echo "[*] Arrancando VM ${vm}..."
+    virsh -c "$uri" start "$vm" >/dev/null
+  fi
+  if [[ "${1:-}" == "-w" ]]; then
+    nohup virt-viewer -c "$uri" -w "$vm" >/dev/null 2>&1 &!
+  else
+    nohup virt-viewer -c "$uri" -w -f "$vm" >/dev/null 2>&1 &!
+  fi
+}
+
+pentest-stop() {
+  virsh -c qemu:///system shutdown arch-pentest
+}
+
+pentest-status() {
+  virsh -c qemu:///system domstate arch-pentest
+  virsh -c qemu:///system domifaddr arch-pentest 2>/dev/null || true
+}
+
 eval "$(starship init zsh)"
+
+# User local binaries
+export PATH="$HOME/.local/bin:$PATH"
